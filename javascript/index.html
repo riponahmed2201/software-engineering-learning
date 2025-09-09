@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript - Bangla Notes</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        background-color: #f4f4f9;
+        color: #333;
+      }
+      .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 30px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 5px;
+      }
+      h1 {
+        font-size: 2.5em;
+      }
+      h2 {
+        font-size: 2em;
+      }
+      h3 {
+        font-size: 1.5em;
+      }
+      p {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+      }
+      code {
+        background-color: #ecf0f1;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #c0392b;
+        font-family: "Courier New", Courier, monospace;
+      }
+      pre {
+        background-color: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 1em;
+        margin: 20px 0;
+      }
+      .section {
+        border: 1px solid #bdc3c7;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+        background-color: #ecf0f1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>JavaScript - Bangla Notes</h1>
+      <p>
+        এই নোটগুলো জাভাস্ক্রিপ্টের গুরুত্বপূর্ণ টপিকগুলো বুঝতে আপনাকে সাহায্য
+        করবে।
+      </p>
+
+      <div class="section">
+        <h2>
+          ১. Runtime Environments: জাভাস্ক্রিপ্ট কোথায় চলে? (Browser vs
+          Node.js)
+        </h2>
+        <p>
+          জাভাস্ক্রিপ্ট একটি প্রোগ্রামিং ভাষা যা নিজে নিজে চলতে পারে না। এর জন্য
+          একটি <strong>রানটাইম এনভায়রনমেন্ট</strong> প্রয়োজন হয়, যা কোডকে
+          এক্সিকিউট করতে সাহায্য করে। এই পরিবেশটি জাভাস্ক্রিপ্ট ইঞ্জিন এবং কিছু
+          অতিরিক্ত কার্যকারিতার সমন্বয়ে গঠিত।
+        </p>
+
+        <h3>ব্রাউজার রানটাইম এনভায়রনমেন্ট</h3>
+        <ul>
+          <li>
+            <strong>সংজ্ঞা ও উদ্দেশ্য:</strong> ওয়েব ব্রাউজার জাভাস্ক্রিপ্ট
+            কোডকে ব্যবহারকারীর কম্পিউটারে বা
+            <strong>ক্লায়েন্ট-সাইডে</strong> চালানোর জন্য ডিজাইন করা হয়েছে। এর
+            প্রধান উদ্দেশ্য হলো ওয়েব পেজকে ডাইনামিক এবং ইন্টারঅ্যাক্টিভ করা।
+          </li>
+          <li>
+            <strong>গঠন:</strong> একটি ব্রাউজার রানটাইম প্রধানত জাভাস্ক্রিপ্ট
+            ইঞ্জিন (যেমন V8) এবং <strong>Web APIs</strong> (যেমন
+            <code>document</code>, <code>window</code>, <code>fetch</code>)
+            দিয়ে গঠিত।
+          </li>
+        </ul>
+
+        <h3>Node.js রানটাইম এনভায়রনমেন্ট</h3>
+        <ul>
+          <li>
+            <strong>সংজ্ঞা ও উদ্দেশ্য:</strong> Node.js হলো একটি ওপেন-সোর্স,
+            ক্রস-প্ল্যাটফর্ম রানটাইম এনভায়রনমেন্ট যা জাভাস্ক্রিপ্টকে
+            কম্পিউটারের <strong>সার্ভার-সাইডে</strong> বা স্বতন্ত্র অ্যাপ্লিকেশন
+            হিসেবে চালানোর জন্য তৈরি করা হয়েছে।
+          </li>
+          <li>
+            <strong>গঠন:</strong> Node.js-এরও V8 ইঞ্জিন রয়েছে, তবে এর নিজস্ব
+            কিছু API (যেমন <code>fs</code>, <code>http</code>) থাকে যা ফাইল
+            সিস্টেম ও সার্ভার তৈরির জন্য ব্যবহৃত হয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>২. JavaScript Code Execution & Global Execution Context</h2>
+        <p>
+          যখন একটি জাভাস্ক্রিপ্ট ফাইল লোড হয়, তখন জাভাস্ক্রিপ্ট ইঞ্জিন একটি
+          নির্দিষ্ট কর্মপ্রবাহ অনুসরণ করে। এই প্রক্রিয়াটি
+          <strong>এক্সিকিউশন কনটেক্সট</strong> নামক একটি ধারণার উপর ভিত্তি করে
+          চলে। যেকোনো জাভাস্ক্রিপ্ট প্রোগ্রামের শুরুতে একটি
+          <strong>গ্লোবাল এক্সিকিউশন কনটেক্সট (GEC)</strong> তৈরি হয়।
+        </p>
+        <h3>GEC-এর দুটি প্রধান ধাপ:</h3>
+        <ol>
+          <li>
+            <strong>মেমরি ক্রিয়েশন ফেজ:</strong> এই ধাপে ইঞ্জিন কোডের সব
+            ভ্যারিয়েবল এবং ফাংশন ডিক্লারেশনগুলো খুঁজে বের করে এবং মেমরিতে রাখে।
+            ভ্যারিয়েবলগুলো <code>undefined</code> মান পায়, আর ফাংশনগুলো তাদের
+            কোডসহ সংরক্ষিত হয়। এই প্রক্রিয়াকে <strong>Hoisting</strong> বলা
+            হয়।
+          </li>
+          <li>
+            <strong>কোড এক্সিকিউশন ফেজ:</strong> এই ধাপে ইঞ্জিন কোডকে লাইন বাই
+            লাইন এক্সিকিউট করা শুরু করে। ভ্যারিয়েবলগুলোতে তাদের আসল মান বসায়
+            এবং ফাংশনগুলো কল করে।
+          </li>
+        </ol>
+        <pre><code>console.log(myName);  // undefined
+var myName = "Rakib";
+console.log(myName);  // Rakib
+</code></pre>
+      </div>
+
+      <div class="section">
+        <h2>৩. Hoisting: ভ্যারিয়েবল এবং ফাংশন কীভাবে মেমরিতে আসে</h2>
+        <p>
+          <strong>Hoisting</strong> হলো জাভাস্ক্রিপ্টের একটি ডিফল্ট আচরণ, যা কোড
+          এক্সিকিউশন কনটেক্সটের মেমরি ফেজে ঘটে। এর কারণে ভ্যারিয়েবল এবং ফাংশন
+          ডিক্লারেশনগুলো তাদের স্কোপের একেবারে শীর্ষে তুলে নেওয়া হয়।
+        </p>
+        <h3>Hoisting এর প্রকারভেদ:</h3>
+        <ul>
+          <li>
+            <strong><code>var</code> এবং ফাংশন ডিক্লারেশন:</strong> ফাংশনগুলো
+            সম্পূর্ণরূপে Hoist হয়। <code>var</code> ভ্যারিয়েবলও Hoist হয়, তবে
+            শুধু ডিক্লারেশনটি, মানটি নয়।
+          </li>
+          <li>
+            <strong
+              ><code>let</code> এবং <code>const</code> (Temporal Dead
+              Zone):</strong
+            >
+            এই ভ্যারিয়েবলগুলোও Hoist হয়, কিন্তু ডিক্লারেশনের আগে অ্যাক্সেস
+            করার চেষ্টা করলে <strong><code>ReferenceError</code></strong> দেয়।
+            এই সময়কালকে <strong>Temporal Dead Zone</strong> বলা হয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>৪. Event Loop, Call Stack & Concurrency</h2>
+        <p>
+          জাভাস্ক্রিপ্ট একটি <strong>Single-threaded</strong> ভাষা।
+          অ্যাসিঙ্ক্রোনাস কাজ (যেমন, API কল) পরিচালনা করার জন্য একটি বিশেষ
+          সিস্টেম ব্যবহার করা হয়, যা **Concurrency** সম্ভব করে তোলে।
+        </p>
+        <ul>
+          <li>
+            <strong>Call Stack:</strong> ফাংশন কলগুলো ট্র্যাক করে। এটি LIFO
+            (Last-In, First-Out) ডেটা স্ট্রাকচার।
+          </li>
+          <li>
+            <strong>Web APIs:</strong> ব্রাউজারের অতিরিক্ত ক্ষমতা, যা
+            অ্যাসিঙ্ক্রোনাস কাজগুলো পরিচালনা করে। যেমন, <code>setTimeout</code>,
+            <code>fetch</code>।
+          </li>
+          <li>
+            <strong>Callback Queue:</strong> Web API-এর কাজ শেষ হলেCallback
+            ফাংশনগুলো এখানে জমা হয়। এটি FIFO (First-In, First-Out) ডেটা
+            স্ট্রাকচার।
+          </li>
+          <li>
+            <strong>Event Loop:</strong> এটি অবিরামভাবে Call Stack এবং Callback
+            Queue এর মধ্যে সমন্বয় করে। Call Stack খালি হলে, এটি Callback Queue
+            থেকে একটি ফাংশন নিয়ে Call Stack-এ পাঠায়।
+          </li>
+        </ul>
+        <pre><code>console.log("Start"); // 1st
+setTimeout(() => console.log("Timeout"), 0); // 3rd
+console.log("End"); // 2nd
+</code></pre>
+      </div>
+
+      <div class="section">
+        <h2>৫. var বনাম let বনাম const</h2>
+        <p>
+          ভ্যারিয়েবল ঘোষণার জন্য তিনটি কিওয়ার্ডের মধ্যে প্রধান পার্থক্য হলো
+          **স্কোপিং** এবং **Hoisting**।
+        </p>
+        <ul>
+          <li>
+            <strong><code>var</code>:</strong> <strong>ফাংশন-স্কোপড</strong> এবং
+            সম্পূর্ণরূপে Hoist হয়। বর্তমানে এর ব্যবহার নিরুৎসাহিত করা হয়।
+          </li>
+          <li>
+            <strong><code>let</code>:</strong> <strong>ব্লক-স্কোপড</strong>।
+            Hoist হয় কিন্তু Temporal Dead Zone-এ থাকে। এর মান পরিবর্তন করা
+            যায়।
+          </li>
+          <li>
+            <strong><code>const</code>:</strong> <strong>ব্লক-স্কোপড</strong>।
+            Hoist হয় কিন্তু Temporal Dead Zone-এ থাকে। এর মান অপরিবর্তনীয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>৬. Arrow Functions বনাম Traditional Functions এবং this</h2>
+        <p>
+          ফাংশন লেখার দুটি পদ্ধতির মধ্যে সবচেয়ে বড় পার্থক্য হলো
+          <strong><code>this</code></strong> কিওয়ার্ডের আচরণে।
+        </p>
+        <ul>
+          <li>
+            <strong>Traditional Functions:</strong> এর নিজস্ব
+            <code>this</code> থাকে, যা ফাংশনটি কীভাবে কল করা হয়েছে তার উপর
+            নির্ভর করে।
+          </li>
+          <li>
+            <strong>Arrow Functions:</strong> এর নিজস্ব কোনো
+            <code>this</code> নেই। এটি তার বাইরের স্কোপের <code>this</code> কে
+            উত্তরাধিকার সূত্রে পায়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>৭. Closures in JavaScript</h2>
+        <p>
+          <strong>Closure</strong> হলো এমন একটি ফাংশন যা তার বাইরের ফাংশনের
+          স্কোপের ভ্যারিয়েবলগুলো অ্যাক্সেস করতে পারে, এমনকি বাইরের ফাংশনটি
+          এক্সিকিউট হয়ে যাওয়ার পরও। এটি ডেটা প্রাইভেসি এবং স্টেটফুল ফাংশন
+          তৈরির জন্য ব্যবহৃত হয়।
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>৮. Classes, Objects & Getters/Setters</h2>
+        <p>
+          জাভাস্ক্রিপ্টে অবজেক্ট-ওরিয়েন্টেড প্রোগ্রামিং বাস্তবায়নের জন্য
+          <strong>Classes</strong> একটি আধুনিক সিনট্যাক্স।
+        </p>
+        <ul>
+          <li><strong>Classes:</strong> অবজেক্ট তৈরির জন্য ব্লুপ্রিন্ট।</li>
+          <li><strong>Objects:</strong> ক্লাসের ইনস্ট্যান্স।</li>
+          <li>
+            <strong>Getters/Setters:</strong> ক্লাসের মধ্যে ব্যবহৃত মেথড যা
+            প্রোপার্টির মান অ্যাক্সেস বা পরিবর্তন করার একটি নিয়ন্ত্রিত উপায়
+            দেয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>৯. JavaScript Objects নিয়ে কাজ</h2>
+        <p>
+          অবজেক্ট হলো একটি <strong>key-value</strong> পেয়ারের সংগ্রহ। ডট নোটেশন
+          (<code>.</code>) বা ব্র্যাকেট নোটেশন (<code>[]</code>) ব্যবহার করে এর
+          প্রোপার্টিগুলো অ্যাক্সেস করা যায়।
+        </p>
+        <pre><code>const user = { name: "Sohan", age: 25 };
+console.log(user.name);
+user.city = "Dhaka";
+delete user.age;
+</code></pre>
+      </div>
+
+      <div class="section">
+        <h2>
+          ১০. Optional Chaining (?), Nullish Coalescing (??), Logical OR (||)
+        </h2>
+        <p>এগুলো কোডকে আরও সংক্ষিপ্ত এবং নিরাপদ করে তোলে।</p>
+        <ul>
+          <li>
+            <strong>Optional Chaining (<code>?.</code>):</strong> নেস্টেড
+            প্রোপার্টি অ্যাক্সেস করার সময় এরর দেয় না।
+          </li>
+          <li>
+            <strong>Nullish Coalescing (<code>??</code>):</strong> বাম দিকের মান
+            <code>null</code> বা <code>undefined</code> হলে ডান দিকের মানটি
+            ব্যবহার করে।
+          </li>
+          <li>
+            <strong>Logical OR (<code>||</code>):</strong> বাম দিকের মান
+            <strong>falsy</strong> হলে ডান দিকের মানটি ব্যবহার করে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১১. Object & Array Destructuring</h2>
+        <p>
+          ডেস্ট্রাকচারিং হলো অ্যারে বা অবজেক্ট থেকে ডেটা এক্সট্র্যাক্ট করে নতুন
+          ভ্যারিয়েবলে অ্যাসাইন করার একটি সিনট্যাক্স।
+        </p>
+        <pre><code>const { name, age } = { name: 'Ali', age: 30 };
+const [first, second] = ['a', 'b'];
+</code></pre>
+      </div>
+
+      <div class="section">
+        <h2>১২. Shallow vs Deep Copy</h2>
+        <ul>
+          <li>
+            <strong>Shallow Copy:</strong> একটি নতুন অবজেক্ট তৈরি করে, কিন্তু
+            নেস্টেড অবজেক্টগুলো মূল অবজেক্টের রেফারেন্সই ধরে রাখে।
+          </li>
+          <li>
+            <strong>Deep Copy:</strong> নেস্টেড অবজেক্টগুলোসহ সম্পূর্ণ নতুন একটি
+            অবজেক্ট তৈরি করে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৩. Array Methods</h2>
+        <p>অ্যারে নিয়ে কাজ করার জন্য কিছু গুরুত্বপূর্ণ মেথড:</p>
+        <ul>
+          <li>
+            <strong
+              ><code>map()</code>, <code>filter()</code>,
+              <code>reduce()</code>:</strong
+            >
+            নতুন অ্যারে তৈরি করে বা একক মান বের করে।
+          </li>
+          <li>
+            <strong><code>join()</code>, <code>split()</code>:</strong> স্ট্রিং
+            ও অ্যারের মধ্যে রূপান্তর।
+          </li>
+          <li>
+            <strong><code>splice()</code>, <code>slice()</code>:</strong> অ্যারে
+            পরিবর্তন (mutate) বা একটি অংশ কেটে নেওয়া।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৪. Apply, Bind & Call Methods</h2>
+        <p>
+          এই মেথডগুলো ফাংশনের <code>this</code> কিওয়ার্ডের মান ম্যানুয়ালি সেট
+          করতে সাহায্য করে।
+        </p>
+        <ul>
+          <li>
+            <strong><code>call()</code>:</strong> আর্গুমেন্ট কমা দিয়ে আলাদা করে
+            নেয়।
+          </li>
+          <li>
+            <strong><code>apply()</code>:</strong> আর্গুমেন্ট অ্যারে হিসেবে
+            নেয়।
+          </li>
+          <li>
+            <strong><code>bind()</code>:</strong> <code>this</code> সেট করে একটি
+            নতুন ফাংশন রিটার্ন করে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৫. Prototype & Inheritance</h2>
+        <p>
+          জাভাস্ক্রিপ্ট একটি <strong>প্রোোটোটাইপ-ভিত্তিক</strong> ভাষা। প্রতিটি
+          অবজেক্টের একটি <code>__proto__</code> প্রোপার্টি থাকে যা অন্য একটি
+          অবজেক্টকে রেফার করে, যাকে <strong>প্রোোটোটাইপ</strong> বলা হয়। এর
+          মাধ্যমেই উত্তরাধিকার (Inheritance) কাজ করে।
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>১৬. Boolean Values, Ternary Operator & Short-Circuiting</h2>
+        <ul>
+          <li>
+            <strong>Boolean Values:</strong> <code>true</code> এবং
+            <code>false</code>। Falsy মানগুলো (<code>0</code>, <code>""</code>,
+            <code>null</code>, <code>undefined</code>) বুলিয়ান মানে
+            <code>false</code> হয়।
+          </li>
+          <li>
+            <strong>Ternary Operator (<code>? :</code>):</strong> সংক্ষিপ্ত
+            <code>if-else</code> স্টেটমেন্ট।
+          </li>
+          <li>
+            <strong>Short-Circuiting:</strong> <code>&&</code> এবং
+            <code>||</code> অপারেটরের আচরণ যা কোড এক্সিকিউশন বন্ধ করে দেয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৭. Spread & Rest Operators</h2>
+        <ul>
+          <li>
+            <strong>Spread Operator (<code>...</code>):</strong> অ্যারে বা
+            অবজেক্টের উপাদানগুলোকে "ছড়িয়ে" দেয়।
+          </li>
+          <li>
+            <strong>Rest Operator (<code>...</code>):</strong> অবশিষ্ট
+            উপাদানগুলোকে একটি অ্যারেতে "সংগ্রহ" করে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৮. Set & Map</h2>
+        <ul>
+          <li>
+            <strong>Set:</strong> অনন্য মানের একটি সংগ্রহ। কোনো ডুপ্লিকেট মান
+            থাকতে পারে না।
+          </li>
+          <li>
+            <strong>Map:</strong> key-value পেয়ারের একটি সংগ্রহ, যেখানে key
+            যেকোনো ডেটা টাইপের হতে পারে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>১৯. Debouncing & Throttling in JavaScript</h2>
+        <p>এগুলো পারফরম্যান্স অপটিমাইজ করার কৌশল।</p>
+        <ul>
+          <li>
+            <strong>Debouncing:</strong> একটি ফাংশনকে একটি নির্দিষ্ট সময়সীমার
+            মধ্যে বারবার কল করা থেকে বিরত রাখে।
+          </li>
+          <li>
+            <strong>Throttling:</strong> একটি ফাংশনকে একটি নির্দিষ্ট সময়ের
+            ব্যবধানে শুধুমাত্র একবার এক্সিকিউট হতে দেয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>২০. Event Delegation & Event Bubbling</h2>
+        <ul>
+          <li>
+            <strong>Event Bubbling:</strong> ইভেন্টগুলো DOM ট্রি-এর উপরে ছড়িয়ে
+            পড়ে।
+          </li>
+          <li>
+            <strong>Event Delegation:</strong> ইভেন্ট বাবলিং-এর উপর ভিত্তি করে
+            একটি প্যাটার্ন। একটি প্যারেন্টে ইভেন্ট লিসেনার যোগ করে চাইল্ড
+            এলিমেন্টগুলোর ইভেন্ট হ্যান্ডেল করা হয়।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>২১. Promises & Async/Await</h2>
+        <p>অ্যাসিঙ্ক্রোনাস কোড হ্যান্ডেল করার আধুনিক পদ্ধতি।</p>
+        <ul>
+          <li>
+            <strong>Promises:</strong> অ্যাসিঙ্ক্রোনাস অপারেশনের চূড়ান্ত
+            ফলাফলকে প্রতিনিধিত্ব করে। এর তিনটি অবস্থা: Pending, Fulfilled,
+            Rejected।
+          </li>
+          <li>
+            <strong>Async/Await:</strong> প্রমিজের উপর তৈরি একটি সিনট্যাক্টিক
+            সুগার যা অ্যাসিঙ্ক্রোনাস কোডকে সিঙ্ক্রোনাস কোডের মতো লিখতে সাহায্য
+            করে।
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>২২. Memoization</h2>
+        <p>
+          একটি অপটিমাইজেশন কৌশল, যেখানে একটি ফাংশনের ফলাফল ক্যাশ করে রাখা হয়
+          যাতে একই ইনপুট দিয়ে আবার কল করা হলে দ্রুত ফলাফল পাওয়া যায়।
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
